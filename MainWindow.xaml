@@ -1,0 +1,44 @@
+﻿<Window x:Class="Painter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+        Title="Painter" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Canvas x:Name="paintCanvas" Grid.Column="1" 
+                Background="White" Margin="0" 
+                MouseMove="canvasMouseMove" />
+        
+        <StackPanel Grid.Column="0" Margin="3" 
+            Background="Lime">
+            <GroupBox Header="Color" Margin="3">
+                <StackPanel Margin="3">
+                    <RadioButton x:Name="red" Content="Red" />
+                    <RadioButton x:Name="blue" Content="Blue" />
+                    <RadioButton x:Name="green" Content="Green" />
+                    <RadioButton x:Name="black" Content="Black"
+                        IsChecked="True"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Size" Margin="3">
+                <StackPanel Margin="3">
+                    <RadioButton x:Name="small" Content="Small" />
+                    <RadioButton x:Name="medium" Content="Medium"
+                                 IsChecked="True" />
+                    <RadioButton x:Name="large" Content="Large" />
+                </StackPanel>
+            </GroupBox>
+
+            <Button x:Name="undo" Content="Undo"
+                Margin="3" Click="undoPaint"/>
+
+            <Button x:Name="clear" Content="Clear"
+                Margin="3"/>
+        </StackPanel>
+    </Grid>
+</Window>
